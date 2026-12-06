@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.receipt-watch/
+.playwright-cli/
+dist/
+outputs/
+node_modules/
+submission/private/
+*.log
