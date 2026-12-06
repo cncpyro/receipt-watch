@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Reconcile a Solana USDC payment against its finalized receipt and fresh CoinGecko market data.">
+  <title>Receipt Watch | Solana USDC</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAWUlEQVR4nO3SQQ0AIAxD0bnAGBoQig9ccAcB7AbZH0mb7NyXdGaZ0udYEYeWu4jo8gMhgACpAaXVq/sfgE8gAP4DOACfQIAXW/8NwCcQQAABQgAEwryg5VQ2K87PbpVnBhAAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Receipt Watch home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Receipt Watch</a>
+      <span class="network"><span></span>Solana mainnet</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="heading">
+      <h1>Review a USDC payment</h1>
+      <p>Match a finalized transfer to the amount you expect and check the market evidence before recording it.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="details-title">
+        <h2 id="details-title">Payment details</h2>
+        <p class="example-note" id="example-note" hidden>Public example using an Orca pool credit.</p>
+        <div class="examples">
+          <button type="button" class="example" id="load-paid">Paid example</button>
+          <button type="button" class="example" id="load-short">Short payment</button>
+        </div>
+        <form id="review-form" novalidate>
+          <div class="field">
+            <label for="signature">Transaction signature</label>
+            <input id="signature" name="signature" type="text" spellcheck="false" autocomplete="off" maxlength="100" placeholder="Paste a Solana signature">
+          </div>
+          <div class="field">
+            <label for="account">Receiving token account</label>
+            <input id="account" name="account" type="text" spellcheck="false" autocomplete="off" maxlength="45" placeholder="Paste the USDC token account">
+          </div>
+          <div class="field">
+            <label for="amount">Expected amount</label>
+            <div class="amount-input"><input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="22" placeholder="0.00"><span>USDC</span></div>
+          </div>
+          <div class="error" id="form-error" role="alert" hidden></div>
+          <button id="run" type="submit" class="primary">Run receipt agent</button>
+          <label class="watch"><input id="watch" type="checkbox" checked> Retry when fresh evidence is pending</label>
+          <p class="note">Read-only. Use a transaction signature and its public receiving account.</p>
+        </form>
+      </section>
+
+      <section class="panel evidence-panel" aria-labelledby="result-title">
+        <div class="panel-top">
+          <h2 id="result-title">Agent review</h2>
+          <button type="button" class="download" id="download" hidden>Download JSON</button>
+        </div>
+        <div id="notice" class="notice neutral" aria-live="polite">
+          <span class="notice-mark" aria-hidden="true"></span>
+          <div><h3 id="decision">Ready to check a receipt</h3><p id="action">Load a public example or enter your payment details.</p></div>
+        </div>
+        <div class="metrics">
+          <div><span>Expected</span><strong id="expected">—</strong></div>
+          <div><span>Net credited</span><strong id="credited">—</strong></div>
+          <div><span id="delta-caption">Amount difference</span><strong id="difference">—</strong></div>
+        </div>
+        <div id="trace" class="trace" hidden>
+          <h3>Evidence checked</h3>
+          <ol id="steps"></ol>
+          <div class="receipt-meta" id="receipt-meta" hidden>
+            <span id="receipt-at"></span><a id="explorer" target="_blank" rel="noreferrer">View transaction</a>
+          </div>
+        </div>
+        <section id="market" class="market" aria-labelledby="market-title" hidden>
+          <div class="market-top"><div><h3 id="market-title">USDC market evidence</h3><p id="market-at"></p></div>
+            <a href="https://www.coingecko.com/en/coins/usd-coin" target="_blank" rel="noreferrer">CoinGecko</a>
+          </div>
+          <div class="market-values">
+            <div><span>CoinGecko spot</span><strong id="spot"></strong></div>
+            <div><span>Orca pool close</span><strong id="pool-price"></strong></div>
+            <div><span>Pool liquidity</span><strong id="liquidity"></strong></div>
+          </div>
+          <canvas id="chart" width="720" height="122" role="img" aria-label="Recent completed one-minute USDC price candles"></canvas>
+          <div class="market-foot"><span>Price band $0.995–$1.005</span><a id="pool-link" target="_blank" rel="noreferrer">View pool</a></div>
+        </section>
+      </section>
+    </div>
+    <footer>Market data from <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko</a> and <a href="https://www.geckoterminal.com/solana" target="_blank" rel="noreferrer">GeckoTerminal</a>.</footer>
+  </main>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "solana-receipt-watch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node --use-system-ca --env-file-if-exists=.env scripts/preview.mjs",
+    "watch:receipts": "node --use-system-ca --env-file-if-exists=.env scripts/watch.mjs",
+    "mcp": "node --use-system-ca --env-file-if-exists=.env scripts/mcp.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify:live": "node --use-system-ca --env-file-if-exists=.env scripts/verify-live.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}
