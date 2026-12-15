@@ -282,6 +282,19 @@ export function createTools({ fetcher = fetch, clock = Date.now, demoKey } = {})
   return { transaction, market };
 }
 
+// Re-run only the two documented demonstrations from finalized Orca evidence.
+// Customer lookups, the CLI and automated reviews always use their own live reads.
+export async function reviewExample(input, sample, market) {
+  if (!sample?.capture || input.signature !== sample.signature || input.account !== sample.account ||
+      ![sample.amount, sample.shortAmount].includes(input.amount) || sample.capture.slot !== sample.slot ||
+      sample.capture.transaction?.signatures?.[0] !== sample.signature) return null;
+  const result = await runReceiptAgent(input, { transaction: async () => sample.capture, market });
+  if (!result.steps) return null;
+  result.example = { source: 'Recorded finalized Solana transaction', capturedAt: sample.capturedAt };
+  result.steps[0].source = 'Solana mainnet (recorded example)';
+  return result;
+}
+
 export function createApp(assets) {
   let secret;
   let provider;
@@ -318,6 +331,11 @@ export function createApp(assets) {
       if (!provider || env.COINGECKO_DEMO_KEY !== secret) {
         secret = env.COINGECKO_DEMO_KEY;
         provider = createTools({ demoKey: secret });
+      }
+      if (input?.example === true && assets['/example.json']) {
+        const sample = JSON.parse(assets['/example.json'].content);
+        const demo = await reviewExample(input, sample, provider.market);
+        if (demo) return json(demo);
       }
       const result = await runReceiptAgent(input, provider);
       return json(result, result.error ? 400 : 200);

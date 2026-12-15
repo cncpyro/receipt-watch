@@ -1,4 +1,4 @@
-import { createTools, runReceiptAgent } from './receipt.mjs';
+import { createTools, runReceiptAgent, reviewExample } from './receipt.mjs';
 
 const element = (id) => document.getElementById(id);
 const text = (id, value) => { element(id).textContent = value; };
@@ -121,11 +121,12 @@ function render(data, attempt, maximum) {
 }
 
 async function reviewPayment(input) {
-  const direct = await runReceiptAgent(input, providers);
+  const recorded = exampleInput ? await reviewExample(input, example, providers.market) : null;
+  const direct = recorded ?? await runReceiptAgent(input, providers);
   if (!['RECEIPT_UNAVAILABLE', 'MARKET_UNAVAILABLE'].includes(direct.code)) return direct;
   try {
     const response = await fetch('/api/review', {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input),
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(recorded ? { ...input, example: true } : input),
       signal: AbortSignal.timeout(16000),
     });
     if (response.ok) {

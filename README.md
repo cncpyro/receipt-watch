@@ -10,7 +10,7 @@ Install Node.js 22.19 or newer. Node.js includes everything needed to run the de
 npm run dev
 ```
 
-Open [the local demo](http://127.0.0.1:4194). It loads a finalized Orca vault credit from Solana mainnet. **Short payment** uses the same transaction and raises the expected amount by 0.25 USDC. Download the review to see the exact values, source times and decision trace. The example uses a public pool transfer and two demonstration invoice amounts.
+Open [the local demo](http://127.0.0.1:4194). It replays a recorded, finalized Orca vault credit from Solana mainnet because some public nodes no longer serve older transactions. Both examples use the original token transfers and balance changes. The market check still uses current data. Edited inputs use live Solana lookups. **Short payment** uses the same transaction and raises the expected amount by 0.25 USDC. Download the review to see the exact values, source times and decision trace. The example uses a public pool transfer and two demonstration invoice amounts.
 
 ```sh
 npm test

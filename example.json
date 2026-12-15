@@ -7,5 +7,126 @@
   "blockTime": 1796528634,
   "source": "Public Orca SOL / USDC vault credit",
   "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
-  "foundAt": "2026-12-06T03:44:30.480Z"
+  "foundAt": "2026-12-06T03:44:30.480Z",
+  "capturedAt": "2026-12-15T23:53:55.033Z",
+  "capture": {
+    "slot": 478034232,
+    "blockTime": 1796528634,
+    "transaction": {
+      "signatures": [
+        "hJ1DtG14hYXdC9o3Cqykr2rU38L8k84yh86HGkPnsWvQV3ntzSioDEvaPq19MtS5RDRMc9FzENsdfLjCx3sBfC7"
+      ],
+      "message": {
+        "accountKeys": [
+          null,
+          {
+            "pubkey": "2WLWEuKDgkDUccTpbwYp1GToYktiSB1cXvreHUwiSUVP"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "instructions": []
+      }
+    },
+    "meta": {
+      "err": null,
+      "preBalances": [
+        null,
+        2466756,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "preTokenBalances": [
+        {
+          "accountIndex": 1,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "owner": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "uiTokenAmount": {
+            "amount": "2430606977373",
+            "decimals": 6,
+            "uiAmount": 2430606.977373,
+            "uiAmountString": "2430606.977373"
+          }
+        }
+      ],
+      "postTokenBalances": [
+        {
+          "accountIndex": 1,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "owner": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "uiTokenAmount": {
+            "amount": "2432604613476",
+            "decimals": 6,
+            "uiAmount": 2432604.613476,
+            "uiAmountString": "2432604.613476"
+          }
+        }
+      ],
+      "innerInstructions": [
+        {
+          "index": 2,
+          "instructions": [
+            {
+              "parsed": {
+                "info": {
+                  "authority": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+                  "destination": "2WLWEuKDgkDUccTpbwYp1GToYktiSB1cXvreHUwiSUVP",
+                  "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                  "source": "8VYWdU14V78rcDepwmNt54bb1aam5qVUMUpEtW8oCn1E",
+                  "tokenAmount": {
+                    "amount": "1997636103",
+                    "decimals": 6,
+                    "uiAmount": 1997.636103,
+                    "uiAmountString": "1997.636103"
+                  }
+                },
+                "type": "transferChecked"
+              },
+              "program": "spl-token",
+              "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "stackHeight": 2
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

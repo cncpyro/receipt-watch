@@ -204,3 +204,20 @@ test('edge handler validates origin, media type and body length before upstream 
   const large = await app(new Request(target, { method: 'POST', body: 'x'.repeat(2049), headers: { 'content-type': 'application/json' } }));
   assert.equal(large.status, 413);
 });
+
+import { reviewExample } from '../src/receipt.mjs';
+test('recorded Orca example stays separate from user inputs and live market data', async () => {
+  let calls = 0;
+  const market = async () => { calls++; return null; };
+  const paid = await reviewExample(example, example, market);
+  assert.equal(paid.code, 'MARKET_UNAVAILABLE');
+  assert.equal(paid.receipt.credited, example.amount);
+  assert.match(paid.steps[0].source, /recorded/);
+  const short = await reviewExample({ ...example, amount: example.shortAmount }, example, market);
+  assert.equal(short.code, 'AMOUNT_SHORT');
+  assert.equal(short.difference, '0.25');
+  for (const patch of [{signature:'other'}, {account:'other'}, {amount:'5'}]) {
+    assert.equal(await reviewExample({ ...example, ...patch }, example, market), null);
+  }
+  assert.equal(calls, 1);
+});
